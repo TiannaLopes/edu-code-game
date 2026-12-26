@@ -9,6 +9,8 @@ export class CodingChallengeScene extends Phaser.Scene {
   }
 
   create() {
+    this.createPauseMenu();
+
     // Display the coding challenge instructions
     this.add.text(100, 100, 'Coding Challenge: Write a function that returns the sum of two numbers.', {
       fontSize: '24px',
@@ -37,6 +39,39 @@ export class CodingChallengeScene extends Phaser.Scene {
     this.feedbackText = this.add.text(100, 400, '', {
       fontSize: '28px',
       color: '#ff0000'
+    });
+  }
+
+  createPauseMenu() {
+    const pause = document.createElement('button');
+    pause.textContent = 'Pause';
+    pause.className = 'pause-button';
+    pause.setAttribute('aria-haspopup', 'dialog');
+    this.add.dom(this.scale.width - 20, 20, pause).setOrigin(1, 0);
+
+    // A native modal blocks both the canvas and the HTML code field while paused.
+    const menu = document.createElement('dialog');
+    menu.className = 'pause-menu';
+    menu.setAttribute('aria-labelledby', 'pause-title');
+    const title = document.createElement('h2');
+    title.id = 'pause-title';
+    title.textContent = 'Game paused';
+    const resume = document.createElement('button');
+    resume.className = 'pause-button';
+    resume.textContent = 'Resume';
+    menu.append(title, resume);
+    document.body.append(menu);
+
+    pause.addEventListener('click', () => {
+      menu.showModal();
+      this.scene.pause();
+    });
+    resume.addEventListener('click', () => menu.close());
+    // Escape closes the dialog through the same path as the Resume button.
+    menu.onclose = () => this.scene.resume();
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      menu.onclose = null;
+      menu.remove();
     });
   }
 
