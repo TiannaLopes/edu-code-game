@@ -13,3 +13,36 @@ body {
     justify-content: center;
     align-items: center;
 }
+
+.pause-button {
+    padding: 0.5em 1em;
+    border: 2px solid white;
+    border-radius: 6px;
+    background: #353177;
+    color: white;
+    font: bold 22px monospace;
+    cursor: pointer;
+}
+
+.pause-button:focus-visible {
+    outline: 3px solid #ffd663;
+    outline-offset: 3px;
+}
+
+.pause-menu {
+    padding: 2rem 3rem;
+    border: 2px solid white;
+    border-radius: 12px;
+    background: #1c172e;
+    color: white;
+    text-align: center;
+    font: 18px monospace;
+}
+
+.pause-menu h2 {
+    margin: 0 0 1.25rem;
+}
+
+.pause-menu::backdrop {
+    background: rgb(0 0 0 / 70%);
+}
